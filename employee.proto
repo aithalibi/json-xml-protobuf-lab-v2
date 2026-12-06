@@ -1,11 +1,16 @@
 syntax = "proto3";
 
-message Employee {
+package lab17.talents;
+
+option java_package = "ma.lab17.talents";
+option java_outer_classname = "TalentProtos";
+
+message Collaborateur {
   int32 id = 1;
-  string name = 2;
-  int32 salary = 3;
+  string nom = 2;
+  int32 salaire = 3;
 }
 
-message Employees {
-  repeated Employee employee = 1;
+message Collaborateurs {
+  repeated Collaborateur collaborateur = 1;
 }

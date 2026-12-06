@@ -31,18 +31,18 @@ test('XML : un encodage puis un decodage conservent les valeurs', () => {
   const dataset = buildDataset();
 
   const restored = xml.decode(xml.encode(dataset));
-  const employees = restored.root.employee;
+  const collaborateurs = restored.collaborateurs.collaborateur;
 
-  assert.equal(employees.length, 3);
-  assert.equal(employees[0].name._text, 'Ali');
-  assert.equal(Number(employees[2].salary._text), 23000);
+  assert.equal(collaborateurs.length, 5);
+  assert.equal(collaborateurs[0].nom._text, 'Yasmine');
+  assert.equal(Number(collaborateurs[4].salaire._text), 15700);
 });
 
 test('XML : un noeud racine unique est toujours present', () => {
   const payload = xml.encode(buildDataset()).toString('utf8');
 
-  assert.ok(payload.startsWith('<root>'));
-  assert.ok(payload.trimEnd().endsWith('</root>'));
+  assert.ok(payload.startsWith('<collaborateurs>'));
+  assert.ok(payload.trimEnd().endsWith('</collaborateurs>'));
 });
 
 test('Protobuf : un encodage puis un decodage restituent les employes', () => {
@@ -50,17 +50,17 @@ test('Protobuf : un encodage puis un decodage restituent les employes', () => {
 
   const restored = protobuf.decode(protobuf.encode(dataset));
 
-  assert.equal(restored.employee.length, 3);
+  assert.equal(restored.collaborateur.length, 5);
   assert.deepEqual(
-    restored.employee.map((employee) => employee.name),
-    ['Ali', 'Kamal', 'Amal']
+    restored.collaborateur.map((collaborateur) => collaborateur.nom),
+    ['Yasmine', 'Idriss', 'Nour', 'Hicham', 'Salma']
   );
-  assert.equal(restored.employee[1].salary, 22000);
+  assert.equal(restored.collaborateur[1].salaire, 13200);
 });
 
 test('Protobuf : un schema non respecte est refuse avant encodage', () => {
   assert.throws(
-    () => protobuf.encode({ employee: [{ id: 'pas un entier', name: 'Ali', salary: 1 }] }),
+    () => protobuf.encode({ collaborateur: [{ id: 'pas un entier', nom: 'Yasmine', salaire: 1 }] }),
     /schema Protobuf/
   );
 });

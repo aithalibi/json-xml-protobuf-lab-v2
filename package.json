@@ -1,13 +1,13 @@
-{
-    "name":  "json-xml-protobuf-lab",
+﻿{
+    "name":  "serialisation-talent-lab17",
     "version":  "1.0.0",
-    "description":  "TP 17 - Comparer JSON, XML et Protobuf avec Node.js",
+    "description":  "TP 17 - Benchmark JSON / XML / Protobuf sur un referentiel de collaborateurs",
     "main":  "index.js",
     "keywords":  [
 
                  ],
-    "author":  "",
-    "license":  "ISC",
+    "author":  "Yasmine Ait Halibi",
+    "license":  "MIT",
     "type":  "commonjs",
     "dependencies":  {
                          "protobufjs":  "^8.8.1",
@@ -15,6 +15,6 @@
                      },
     "scripts":  {
                     "start":  "node index.js",
-                    "test":  "node --test test/"
+                    "test":  "node --test"
                 }
 }

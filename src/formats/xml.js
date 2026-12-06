@@ -15,7 +15,7 @@ function encode(dataset, options = {}) {
     ignoreComment: true,
     spaces,
   });
-  return Buffer.from(`<root>\n${body}\n</root>`, 'utf8');
+  return Buffer.from(`<collaborateurs>\n${body}\n</collaborateurs>`, 'utf8');
 }
 
 function decode(buffer) {

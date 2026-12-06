@@ -7,14 +7,16 @@
  * toute divergence fausserait la comparaison des tailles.
  */
 
-const EMPLOYEES = [
-  { id: 1, name: 'Ali', salary: 9000 },
-  { id: 2, name: 'Kamal', salary: 22000 },
-  { id: 3, name: 'Amal', salary: 23000 },
+const COLLABORATEURS = [
+  { id: 21, nom: 'Yasmine', salaire: 14500 },
+  { id: 22, nom: 'Idriss', salaire: 13200 },
+  { id: 23, nom: 'Nour', salaire: 16800 },
+  { id: 24, nom: 'Hicham', salaire: 11900 },
+  { id: 25, nom: 'Salma', salaire: 15700 },
 ];
 
 function buildDataset() {
-  return { employee: EMPLOYEES.map((employee) => ({ ...employee })) };
+  return { collaborateur: COLLABORATEURS.map((item) => ({ ...item })) };
 }
 
-module.exports = { buildDataset, EMPLOYEES };
+module.exports = { buildDataset, COLLABORATEURS };

@@ -16,7 +16,7 @@ let cachedType = null;
 function employeesType() {
   if (!cachedType) {
     const root = protobuf.loadSync(PROTO_PATH);
-    cachedType = root.lookupType('Employees');
+    cachedType = root.lookupType('lab17.talents.Collaborateurs');
   }
   return cachedType;
 }

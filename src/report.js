@@ -78,7 +78,7 @@ function buildReport({ artifacts, results, dataset, iterations, directory }) {
     'Comparaison des formats de serialisation',
     '=======================================',
     '',
-    `Employes serialises : ${dataset.employee.length}`,
+    `Collaborateurs serialises : ${dataset.collaborateur.length}`,
     `Iterations mesurees : ${iterations} (hors premiere iteration de chauffe)`,
     `Dossier de sortie   : ${directory}`,
     '',
